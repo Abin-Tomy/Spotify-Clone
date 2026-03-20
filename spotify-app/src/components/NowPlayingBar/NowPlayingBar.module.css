@@ -1,0 +1,342 @@
+.nowPlayingBar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: var(--now-playing-height);
+    background: #181818;
+    border-top: 1px solid #282828;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    z-index: 200;
+    gap: 16px;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Desktop layout */
+.trackInfo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 180px;
+    max-width: 300px;
+    flex: 1;
+}
+
+.albumArt {
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-sm);
+    object-fit: cover;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.trackDetails {
+    flex: 1;
+    min-width: 0;
+}
+
+.trackTitle {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--text-base);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+}
+
+.trackTitle:hover {
+    text-decoration: underline;
+}
+
+.trackArtist {
+    font-size: 11px;
+    color: var(--text-subdued);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+}
+
+.trackArtist:hover {
+    text-decoration: underline;
+    color: var(--text-base);
+}
+
+.likeBtn {
+    color: var(--text-subdued);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    transition: color var(--transition-fast);
+}
+
+.likeBtn:hover {
+    color: var(--text-base);
+}
+
+.likeBtn.liked {
+    color: var(--spotify-green);
+}
+
+/* Center controls */
+.controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    max-width: 722px;
+    gap: 4px;
+}
+
+.controlButtons {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.controlBtn {
+    color: var(--text-subdued);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color var(--transition-fast);
+    position: relative;
+}
+
+.controlBtn:hover {
+    color: var(--text-base);
+}
+
+.controlBtn.active {
+    color: var(--spotify-green);
+}
+
+.controlBtn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--spotify-green);
+}
+
+.playPauseBtn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--text-base);
+    color: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform var(--transition-fast);
+}
+
+.playPauseBtn:hover {
+    transform: scale(1.06);
+}
+
+/* Progress bar */
+.progressContainer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.time {
+    font-size: 11px;
+    color: var(--text-subdued);
+    min-width: 40px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.progressBar {
+    flex: 1;
+    height: 4px;
+    background: hsla(0, 0%, 100%, .3);
+    border-radius: 2px;
+    cursor: pointer;
+    position: relative;
+    transition: height var(--transition-fast);
+}
+
+.progressBar:hover {
+    height: 6px;
+}
+
+.progressBar:hover .progressFill {
+    background: var(--spotify-green);
+}
+
+.progressBar:hover .progressKnob {
+    opacity: 1;
+}
+
+.progressFill {
+    height: 100%;
+    background: var(--text-base);
+    border-radius: 2px;
+    position: relative;
+    transition: background var(--transition-fast);
+}
+
+.progressKnob {
+    position: absolute;
+    right: -6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--text-base);
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Right side controls */
+.rightControls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 180px;
+    justify-content: flex-end;
+}
+
+.volumeControl {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.volumeBtn {
+    color: var(--text-subdued);
+    display: flex;
+    align-items: center;
+    transition: color var(--transition-fast);
+}
+
+.volumeBtn:hover {
+    color: var(--text-base);
+}
+
+.volumeBar {
+    width: 93px;
+    height: 4px;
+    background: hsla(0, 0%, 100%, .3);
+    border-radius: 2px;
+    cursor: pointer;
+    position: relative;
+}
+
+.volumeBar:hover {
+    height: 6px;
+}
+
+.volumeFill {
+    height: 100%;
+    background: var(--text-base);
+    border-radius: 2px;
+}
+
+.volumeBar:hover .volumeFill {
+    background: var(--spotify-green);
+}
+
+/* Mobile styles */
+.miniPlayer {
+    display: none;
+    position: fixed;
+    bottom: var(--bottom-nav-height);
+    left: 8px;
+    right: 8px;
+    height: var(--mini-player-height);
+    background: var(--bg-card-hover);
+    border-radius: var(--radius-md);
+    align-items: center;
+    padding: 0 8px 0 6px;
+    gap: 8px;
+    z-index: 200;
+    margin-bottom: 4px;
+}
+
+.miniAlbumArt {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.miniInfo {
+    flex: 1;
+    min-width: 0;
+}
+
+.miniTitle {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-base);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.miniArtist {
+    font-size: 11px;
+    color: var(--text-subdued);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.miniControls {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.miniBtn {
+    color: var(--text-base);
+    display: flex;
+    align-items: center;
+    padding: 8px;
+}
+
+.miniProgressBar {
+    position: absolute;
+    bottom: 0;
+    left: 12px;
+    right: 12px;
+    height: 2px;
+    background: hsla(0, 0%, 100%, .2);
+    border-radius: 1px;
+}
+
+.miniProgressFill {
+    height: 100%;
+    background: var(--text-base);
+    border-radius: 1px;
+}
+
+@media (max-width: 1024px) {
+    .nowPlayingBar {
+        display: none;
+    }
+
+    .miniPlayer {
+        display: flex;
+    }
+}

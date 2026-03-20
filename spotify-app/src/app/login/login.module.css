@@ -1,0 +1,113 @@
+.page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.bgGradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, #1e0533 0%, #121212 50%, #000 100%);
+}
+
+.content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px;
+    max-width: 480px;
+    width: 100%;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 48px;
+}
+
+.logoText {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--text-base);
+    letter-spacing: -0.5px;
+}
+
+.title {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--text-base);
+    text-align: center;
+    line-height: 1.2;
+    margin-bottom: 40px;
+}
+
+.buttons {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.signupBtn {
+    width: 100%;
+    padding: 14px;
+    background: var(--spotify-green);
+    color: #000;
+    border-radius: var(--radius-pill);
+    font-size: 16px;
+    font-weight: 700;
+    transition: all var(--transition-fast);
+    transform: scale(1);
+}
+
+.signupBtn:hover {
+    background: var(--spotify-green-light);
+    transform: scale(1.02);
+}
+
+.socialBtn {
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    border: 1px solid hsla(0, 0%, 100%, .3);
+    color: var(--text-base);
+    border-radius: var(--radius-pill);
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    transition: all var(--transition-fast);
+}
+
+.socialBtn:hover {
+    border-color: var(--text-base);
+    transform: scale(1.02);
+}
+
+.loginPrompt {
+    margin-top: 32px;
+    font-size: 14px;
+    color: var(--text-subdued);
+    text-align: center;
+}
+
+.loginLink {
+    color: var(--text-base);
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+    .title {
+        font-size: 28px;
+    }
+}

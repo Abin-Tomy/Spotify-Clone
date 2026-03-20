@@ -1,0 +1,45 @@
+.bottomNav {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.9) 20%, #000);
+    padding: 8px 0 0;
+    z-index: 100;
+}
+
+.navItems {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 8px 24px;
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+}
+
+.navBtn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 12px;
+    color: var(--text-subdued);
+    font-size: 11px;
+    font-weight: 500;
+    transition: color var(--transition-fast);
+    min-width: 64px;
+}
+
+.navBtn.active {
+    color: var(--text-base);
+}
+
+.navBtn:hover {
+    color: var(--text-base);
+}
+
+@media (max-width: 1024px) {
+    .bottomNav {
+        display: block;
+    }
+}

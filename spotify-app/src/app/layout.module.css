@@ -1,0 +1,126 @@
+.appLayout {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.mainContent {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-width: 0;
+}
+
+.scrollArea {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-bottom: var(--now-playing-height);
+}
+
+/* Top Bar */
+.topBar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 32px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: transparent;
+    transition: background var(--transition-normal);
+}
+
+.topBarScrolled {
+    background: var(--bg-elevated-base);
+}
+
+.topBarLeft {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.navArrow {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, .7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-base);
+    transition: background var(--transition-fast);
+}
+
+.navArrow:hover {
+    background: rgba(0, 0, 0, .9);
+}
+
+.topBarRight {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.userBtn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0, 0, 0, .7);
+    border-radius: var(--radius-pill);
+    padding: 2px 8px 2px 2px;
+    transition: background var(--transition-fast);
+}
+
+.userBtn:hover {
+    background: rgba(0, 0, 0, .9);
+}
+
+.userAvatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--bg-elevated-highlight);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-base);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.userName {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-base);
+}
+
+.iconBtn {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-subdued);
+    transition: color var(--transition-fast);
+}
+
+.iconBtn:hover {
+    color: var(--text-base);
+}
+
+@media (max-width: 1024px) {
+    .scrollArea {
+        padding-bottom: calc(var(--mini-player-height) + var(--bottom-nav-height) + 16px);
+    }
+
+    .topBar {
+        padding: 12px 16px;
+    }
+
+    .navArrow {
+        display: none;
+    }
+}

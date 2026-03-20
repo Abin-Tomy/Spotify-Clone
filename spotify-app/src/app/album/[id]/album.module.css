@@ -1,0 +1,240 @@
+.page {
+    min-height: 100vh;
+    position: relative;
+}
+
+.gradient {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 400px;
+    z-index: 0;
+}
+
+.content {
+    position: relative;
+    z-index: 1;
+    padding: 16px 32px 32px;
+}
+
+.backBtn {
+    color: var(--text-base);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, .5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+}
+
+.albumHeader {
+    display: flex;
+    align-items: flex-end;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.albumArt {
+    width: 232px;
+    height: 232px;
+    border-radius: var(--radius-sm);
+    object-fit: cover;
+    box-shadow: var(--shadow-xl);
+    flex-shrink: 0;
+}
+
+.albumInfo {
+    flex: 1;
+    min-width: 0;
+}
+
+.albumType {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--text-base);
+    text-transform: uppercase;
+}
+
+.albumTitle {
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--text-base);
+    margin: 8px 0 12px;
+    line-height: 1.1;
+}
+
+.albumMeta {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 14px;
+    color: var(--text-subdued);
+}
+
+.artistName {
+    font-weight: 700;
+    color: var(--text-base);
+}
+
+.dot {
+    margin: 0 2px;
+}
+
+/* Actions */
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 24px 0;
+}
+
+.actionBtn {
+    color: var(--text-subdued);
+    display: flex;
+    align-items: center;
+    transition: color var(--transition-fast);
+}
+
+.actionBtn:hover {
+    color: var(--text-base);
+}
+
+/* Track list */
+.trackList {
+    margin-top: 8px;
+}
+
+.trackHeader {
+    display: grid;
+    grid-template-columns: 32px 1fr 60px 40px;
+    gap: 16px;
+    align-items: center;
+    padding: 0 16px 8px;
+    border-bottom: 1px solid hsla(0, 0%, 100%, .1);
+    margin-bottom: 8px;
+    color: var(--text-subdued);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.trackRow {
+    display: grid;
+    grid-template-columns: 32px 1fr 60px 40px;
+    gap: 16px;
+    align-items: center;
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background var(--transition-fast);
+}
+
+.trackRow:hover {
+    background: hsla(0, 0%, 100%, .1);
+}
+
+.trackActive {
+    color: var(--spotify-green);
+}
+
+.trackActive .trackName {
+    color: var(--spotify-green);
+}
+
+.trackNum {
+    font-size: 14px;
+    color: var(--text-subdued);
+    text-align: center;
+}
+
+.playingBars {
+    color: var(--spotify-green);
+    font-size: 12px;
+}
+
+.trackTitleCol {
+    font-size: 12px;
+}
+
+.trackMain {
+    min-width: 0;
+}
+
+.trackName {
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--text-base);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.trackArtist {
+    font-size: 13px;
+    color: var(--text-subdued);
+    margin-top: 2px;
+}
+
+.trackDuration {
+    font-size: 14px;
+    color: var(--text-subdued);
+    text-align: right;
+}
+
+.trackMore {
+    color: var(--text-subdued);
+    display: flex;
+    align-items: center;
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+}
+
+.trackRow:hover .trackMore {
+    opacity: 1;
+}
+
+@media (max-width: 1024px) {
+    .content {
+        padding: 16px;
+    }
+
+    .albumHeader {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .albumArt {
+        width: 200px;
+        height: 200px;
+    }
+
+    .albumTitle {
+        font-size: 24px;
+    }
+
+    .albumMeta {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .trackHeader {
+        display: none;
+    }
+
+    .trackRow {
+        grid-template-columns: 1fr 40px;
+        padding: 8px 0;
+    }
+
+    .trackNum {
+        display: none;
+    }
+
+    .trackDuration {
+        display: none;
+    }
+}
